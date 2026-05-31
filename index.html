@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InterviewAI — Practice. Improve. Ace.</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+ 
+<!-- ── Ambient background ─────────────────────────────────── -->
+<div class="bg-noise"></div>
+<div class="bg-glow bg-glow--1"></div>
+<div class="bg-glow bg-glow--2"></div>
+<div class="bg-glow bg-glow--3"></div>
+ 
+<!-- ── MAIN LAYOUT ───────────────────────────────────────── -->
+<main class="auth-layout">
+ 
+  <!-- Left panel — unchanged -->
+  <section class="auth-hero">
+    <div class="auth-hero__inner">
+      <div class="logo">
+        <div class="logo__mark">AI</div>
+        <span class="logo__name">InterviewAI</span>
+      </div>
+      <h1 class="auth-hero__title">
+        Practice smarter.<br>
+        <span class="text-gradient">Ace every interview.</span>
+      </h1>
+      <p class="auth-hero__sub">
+        AI-powered mock interviews with real-time feedback on grammar,
+        confidence, clarity, and technical depth.
+      </p>
+ 
+      <ul class="feature-list">
+        <li class="feature-item">
+          <span class="feature-icon">🎙️</span>
+          <div>
+            <strong>Verbal &amp; HR Interviews</strong>
+            <p>Confidence, fluency, tone and communication skills</p>
+          </div>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">💻</span>
+          <div>
+            <strong>Technical Interviews</strong>
+            <p>CS concepts, problem-solving depth, technical vocabulary</p>
+          </div>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">📊</span>
+          <div>
+            <strong>Instant AI Scorecard</strong>
+            <p>Detailed feedback with strengths and improvement tips</p>
+          </div>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">🔒</span>
+          <div>
+            <strong>Verified Accounts</strong>
+            <p>Email OTP verification keeps your account secure</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+ 
+  <!-- Right panel -->
+  <section class="auth-panel">
+    <div class="auth-card">
+ 
+      <!-- Tab row -->
+      <div class="tab-row">
+        <button class="tab-btn tab-btn--active" id="tabLogin"  onclick="showTab('login')">Login</button>
+        <button class="tab-btn"                 id="tabSignup" onclick="showTab('signup')">Sign Up</button>
+      </div>
+ 
+      <!-- ═══════════════════════════════
+           LOGIN FORM — completely unchanged
+           ═══════════════════════════════ -->
+      <form id="loginForm" onsubmit="doLogin(event)">
+        <div class="field-group">
+          <label class="field-label">Email Address</label>
+          <input class="field-input" type="email" id="loginEmail"
+                 placeholder="you@example.com" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Password</label>
+          <input class="field-input" type="password" id="loginPassword"
+                 placeholder="Your password" required />
+        </div>
+        <div class="error-msg" id="loginError"></div>
+        <button class="btn-primary" type="submit" id="loginBtn">
+          <span>Login to Dashboard</span>
+          <span class="btn-arrow">→</span>
+        </button>
+        <p class="auth-note">Don't have an account?
+          <a href="#" onclick="showTab('signup')">Sign up free</a>
+        </p>
+      </form>
+ 
+      <!-- ═══════════════════════════════
+           SIGNUP FORM — 2-step with OTP
+           ═══════════════════════════════ -->
+      <form id="signupForm" style="display:none" onsubmit="doSignup(event)">
+ 
+        <!-- ── Step 1: Fields ── -->
+        <div id="signupFields">
+          <div class="field-group">
+            <label class="field-label">Full Name</label>
+            <input class="field-input" type="text" id="signupName"
+                   placeholder="Your full name" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Email Address</label>
+            <input class="field-input" type="email" id="signupEmail"
+                   placeholder="you@example.com" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Password</label>
+            <input class="field-input" type="password" id="signupPassword"
+                   placeholder="Min. 6 characters" required />
+          </div>
+          <div class="error-msg" id="signupError"></div>
+          <button class="btn-primary" type="submit" id="signupBtn">
+            <span>Send Verification Code</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <p class="auth-note">Already have an account?
+            <a href="#" onclick="showTab('login')">Login here</a>
+          </p>
+        </div>
+ 
+        <!-- ── Step 2: OTP Verification ── -->
+        <div id="signupOTPStep" style="display:none">
+ 
+          <!-- Back link -->
+          <button type="button" class="otp-back-btn" onclick="backToSignup()">
+            ← Change email
+          </button>
+ 
+          <!-- Header -->
+          <div class="otp-header">
+            <div class="otp-envelope">✉️</div>
+            <h3 class="otp-title">Check your inbox</h3>
+            <p class="otp-sub">
+              We sent a 6-digit code to<br>
+              <strong id="otpEmailDisplay" class="otp-email">—</strong>
+            </p>
+          </div>
+ 
+          <!-- Countdown -->
+          <div class="otp-countdown-row">
+            <span class="otp-countdown-label">Code expires in</span>
+            <span class="otp-countdown" id="otpCountdown">10:00</span>
+          </div>
+ 
+          <!-- 6-digit input boxes -->
+          <div class="otp-boxes" id="otpBoxes">
+            <input class="otp-digit" type="text" inputmode="numeric"
+                   maxlength="1" autocomplete="one-time-code" />
+            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" />
+            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" />
+            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" />
+            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" />
+            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" />
+          </div>
+ 
+          <div class="error-msg" id="otpError"></div>
+ 
+          <!-- Verify button -->
+          <button type="button" class="btn-primary" id="verifyOTPBtn"
+                  onclick="doVerifyOTP(event)" style="margin-bottom:14px">
+            <span>Verify &amp; Create Account</span>
+            <span class="btn-arrow">✓</span>
+          </button>
+ 
+          <!-- Resend row -->
+          <div class="otp-resend-row">
+            <span class="otp-resend-label">Didn't receive it?</span>
+            <button type="button" class="otp-resend-btn" id="resendBtn"
+                    onclick="resendOTP()">Resend code</button>
+            <span id="resendNote" style="font-size:13px"></span>
+          </div>
+ 
+        </div><!-- /signupOTPStep -->
+      </form>
+ 
+    </div><!-- /auth-card -->
+  </section>
+ 
+</main>
+ 
+<script src="auth.js"></script>
+</body>
+</html>

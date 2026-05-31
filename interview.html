@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview — InterviewAI</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+ 
+<div class="bg-noise"></div>
+<div class="bg-glow bg-glow--2"></div>
+ 
+<!-- ── NAV ─────────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar__left">
+    <div class="logo">
+      <div class="logo__mark">AI</div>
+      <span class="logo__name">InterviewAI</span>
+    </div>
+  </div>
+  <div class="navbar__right">
+    <span class="interview-type-badge" id="typeBadge">HR Interview</span>
+    <button class="btn-ghost btn-danger" onclick="confirmExit()">✕ Exit</button>
+  </div>
+</nav>
+ 
+<!-- ── INTERVIEW AREA ─────────────────────────────────────── -->
+<main class="interview-main">
+ 
+  <!-- Header row -->
+  <div class="interview-header">
+    <div class="interview-meta">
+      <h2 id="interviewTitle">HR Interview</h2>
+      <span id="progressLabel" class="progress-label">Question 1 of 3</span>
+    </div>
+    <div class="timer-box" id="timerBox">
+      <span class="timer-icon">⏱</span>
+      <span id="globalTimer">0:00</span>
+    </div>
+  </div>
+ 
+  <!-- Progress bar -->
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill" style="width:33%"></div>
+  </div>
+ 
+  <!-- Question card -->
+  <div class="question-card" id="questionCard">
+    <div class="question-card__meta">
+      <span class="q-number" id="qNumber">Q1</span>
+      <span class="q-category" id="qCategory">Introduction</span>
+    </div>
+    <p class="question-text" id="questionText">Loading your question...</p>
+    <div class="question-tip" id="questionTip">
+      <span class="tip-label">💡 Tip</span>
+      <span id="tipText">Take a moment to gather your thoughts before answering.</span>
+    </div>
+  </div>
+ 
+  <!-- Answer section -->
+  <div class="answer-section">
+ 
+    <!-- Mode tabs -->
+    <div class="mode-tabs">
+      <button class="mode-tab mode-tab--active" id="tabText" onclick="setMode('text')">
+        ✏️ Text
+      </button>
+      <button class="mode-tab" id="tabAudio" onclick="setMode('audio')">
+        🎙️ Audio
+      </button>
+      <button class="mode-tab" id="tabVideo" onclick="setMode('video')">
+        📹 Video
+      </button>
+    </div>
+ 
+    <!-- TEXT MODE -->
+    <div class="answer-panel" id="panelText">
+      <textarea
+        class="answer-textarea"
+        id="answerTextarea"
+        placeholder="Type your answer here... Be specific, structured, and confident."
+        maxlength="2000"
+      ></textarea>
+      <div class="textarea-footer">
+        <span id="wordCount">0 words</span>
+        <span id="charCount">0 / 2000</span>
+      </div>
+    </div>
+ 
+    <!-- AUDIO MODE -->
+    <div class="answer-panel" id="panelAudio" style="display:none">
+      <div class="recorder-card">
+        <div class="recorder-visualizer" id="audioVisualizer">
+          <div class="vis-bar"></div><div class="vis-bar"></div><div class="vis-bar"></div>
+          <div class="vis-bar"></div><div class="vis-bar"></div><div class="vis-bar"></div>
+          <div class="vis-bar"></div><div class="vis-bar"></div>
+        </div>
+        <button class="record-btn" id="audioRecordBtn" onclick="toggleAudioRecording()">
+          🎙️
+        </button>
+        <div class="recorder-status" id="audioStatus">Click the mic to start recording</div>
+        <div class="recorder-timer" id="audioTimer" style="display:none">0:00</div>
+        <div class="recorder-transcript" id="audioTranscript"></div>
+      </div>
+    </div>
+ 
+    <!-- VIDEO MODE -->
+    <div class="answer-panel" id="panelVideo" style="display:none">
+      <div class="video-card">
+        <video id="videoFeed" autoplay muted playsinline></video>
+        <div class="video-overlay" id="videoOverlay">
+          <button class="btn-primary" style="width:auto;padding:12px 28px" onclick="startCamera()">
+            📹 Enable Camera
+          </button>
+          <p style="color:var(--text-muted);font-size:13px;margin-top:12px">
+            Camera access required for video answers
+          </p>
+        </div>
+        <div class="video-controls" id="videoControls" style="display:none">
+          <button class="record-btn record-btn--sm" id="videoRecordBtn" onclick="toggleVideoRecording()">⏺</button>
+          <span id="videoStatus" style="color:var(--text-muted);font-size:14px">Ready to record</span>
+          <span id="videoTimer" style="font-family:'DM Mono',monospace;font-size:14px;color:var(--accent-green)"></span>
+        </div>
+      </div>
+    </div>
+ 
+  </div>
+ 
+  <!-- Submit -->
+  <button class="btn-submit" id="submitBtn" onclick="submitAnswer()">
+    Submit Answer &amp; Get AI Feedback
+    <span class="btn-submit__arrow">→</span>
+  </button>
+ 
+</main>
+ 
+<!-- Exit Confirm Modal -->
+<div class="modal-overlay" id="exitModal" style="display:none">
+  <div class="modal">
+    <h3>Exit Interview?</h3>
+    <p>Your progress will be lost. Are you sure?</p>
+    <div class="modal-btns">
+      <button class="btn-ghost" onclick="closeModal()">Keep Going</button>
+      <button class="btn-danger-solid" onclick="exitInterview()">Yes, Exit</button>
+    </div>
+  </div>
+</div>
+ 
+<script src="interview.js"></script>
+</body>
+</html>

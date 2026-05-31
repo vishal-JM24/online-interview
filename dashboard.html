@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — InterviewAI</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<div class="bg-noise"></div>
+<div class="bg-glow bg-glow--1"></div>
+<div class="bg-glow bg-glow--2"></div>
+
+<!-- ── NAV ────────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar__left">
+    <div class="logo">
+      <div class="logo__mark">AI</div>
+      <span class="logo__name">InterviewAI</span>
+    </div>
+  </div>
+  <div class="navbar__right">
+    <span class="nav-user-name" id="navUserName">Loading...</span>
+    <div class="nav-avatar" id="navAvatar">?</div>
+    <button class="btn-ghost" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<!-- ── DASHBOARD ──────────────────────────────────────────── -->
+<main class="dashboard">
+
+  <!-- Welcome -->
+  <section class="welcome-section">
+    <div class="welcome-badge">
+      <span class="pulse-dot"></span>
+      Ready to practice
+    </div>
+    <h1 class="welcome-title">
+      Welcome back, <span class="text-gradient" id="firstName">User</span>
+    </h1>
+    <p class="welcome-sub">
+      Pick an interview type below. Each session has 3 questions with instant AI feedback.
+    </p>
+  </section>
+
+  <!-- Stats Row -->
+  <section class="stats-row" id="statsRow">
+    <div class="stat-card">
+      <div class="stat-value" id="statTotal">0</div>
+      <div class="stat-label">Total Sessions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value text-gradient" id="statAvg">—</div>
+      <div class="stat-label">Average Score</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="statBest">—</div>
+      <div class="stat-label">Best Score</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="statStreak">0</div>
+      <div class="stat-label">Day Streak 🔥</div>
+    </div>
+  </section>
+
+  <!-- Interview Type Cards -->
+  <section class="section-title-row">
+    <h2 class="section-title">Choose Interview Type</h2>
+  </section>
+
+  <section class="interview-types">
+    <div class="type-card type-card--verbal" onclick="startInterview('hr')">
+      <div class="type-card__glow"></div>
+      <div class="type-card__icon">🎙️</div>
+      <div class="type-card__body">
+        <h3>Verbal / HR</h3>
+        <p>Behavioral questions, communication skills, confidence, and fluency evaluation.</p>
+        <ul class="type-tags">
+          <li>Confidence</li>
+          <li>Stammering</li>
+          <li>Pronunciation</li>
+          <li>Clarity</li>
+        </ul>
+      </div>
+      <div class="type-card__cta">Start HR Interview →</div>
+    </div>
+
+    <div class="type-card type-card--technical" onclick="startInterview('technical')">
+      <div class="type-card__glow"></div>
+      <div class="type-card__icon">💻</div>
+      <div class="type-card__body">
+        <h3>Technical</h3>
+        <p>CS fundamentals, problem-solving, and technical vocabulary depth assessment.</p>
+        <ul class="type-tags">
+          <li>Technical Depth</li>
+          <li>Correctness</li>
+          <li>Tech Words</li>
+          <li>Confidence</li>
+        </ul>
+      </div>
+      <div class="type-card__cta">Start Technical Interview →</div>
+    </div>
+  </section>
+
+  <!-- Recent Sessions -->
+  <section class="recent-section" id="recentSection" style="display:none">
+    <h2 class="section-title">Recent Sessions</h2>
+    <div class="sessions-list" id="sessionsList"></div>
+  </section>
+
+  <!-- Tips -->
+  <section class="tips-section">
+    <h2 class="section-title">Quick Tips</h2>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">🌬️</div>
+        <strong>Breathe First</strong>
+        <p>Take 3 deep breaths before answering. It improves clarity and calms nerves.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">⭐</div>
+        <strong>Use STAR Method</strong>
+        <p>Situation → Task → Action → Result. Works for every behavioral question.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🔢</div>
+        <strong>Structure Answers</strong>
+        <p>Say "I have 3 points..." — it signals clarity and confidence to interviewers.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🔁</div>
+        <strong>Practice Daily</strong>
+        <p>Even 10 minutes a day of mock interviews builds muscle memory for real ones.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

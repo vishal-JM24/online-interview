@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Result — InterviewAI</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+ 
+<div class="bg-noise"></div>
+<div class="bg-glow bg-glow--1"></div>
+<div class="bg-glow bg-glow--3"></div>
+ 
+<!-- ── NAV ─────────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar__left">
+    <div class="logo">
+      <div class="logo__mark">AI</div>
+      <span class="logo__name">InterviewAI</span>
+    </div>
+  </div>
+  <div class="navbar__right">
+    <button class="btn-ghost" onclick="goHome()">🏠 Home</button>
+  </div>
+</nav>
+ 
+<!-- ── RESULT PAGE ─────────────────────────────────────────── -->
+<main class="result-main">
+ 
+  <!-- Verdict banner -->
+  <section class="verdict-banner" id="verdictBanner">
+    <div class="verdict-emoji" id="verdictEmoji">🎯</div>
+    <h1 class="verdict-title" id="verdictTitle">Good Answer!</h1>
+    <p class="verdict-sub" id="verdictSub">Here is your detailed AI breakdown</p>
+ 
+    <!-- Overall ring -->
+    <div class="score-ring-wrap">
+      <svg class="score-ring" viewBox="0 0 120 120">
+        <circle class="ring-bg" cx="60" cy="60" r="52" />
+        <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"
+          stroke-dasharray="326.7" stroke-dashoffset="326.7" />
+      </svg>
+      <div class="ring-inner">
+        <div class="ring-score" id="ringScore">0</div>
+        <div class="ring-label">/ 100</div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- Metrics grid -->
+  <section class="metrics-section">
+    <h2 class="section-title">Score Breakdown</h2>
+    <div class="metrics-grid" id="metricsGrid">
+      <!-- Filled by JS -->
+    </div>
+  </section>
+ 
+  <!-- Question & Answer Review -->
+  <section class="qa-review">
+    <h2 class="section-title">Question &amp; Your Answer</h2>
+    <div class="qa-card">
+      <div class="qa-card__question" id="reviewQuestion">—</div>
+      <div class="qa-card__answer" id="reviewAnswer">—</div>
+    </div>
+  </section>
+ 
+  <!-- AI Feedback -->
+  <section class="feedback-section">
+    <h2 class="section-title">AI Feedback</h2>
+    <div class="feedback-columns">
+      <div class="feedback-col feedback-col--good">
+        <div class="feedback-col__header">✅ Strengths</div>
+        <ul class="feedback-list" id="strengthsList"></ul>
+      </div>
+      <div class="feedback-col feedback-col--improve">
+        <div class="feedback-col__header">🔧 Improvements</div>
+        <ul class="feedback-list" id="improvementsList"></ul>
+      </div>
+    </div>
+    <div class="model-hint-card" id="modelHintCard">
+      <span class="hint-label">💬 Model Answer Hint</span>
+      <p id="modelHintText">—</p>
+    </div>
+  </section>
+ 
+  <!-- Action Buttons -->
+  <section class="result-actions">
+    <button class="btn-ghost btn-lg" onclick="goHome()">🏠 Back to Home</button>
+    <button class="btn-primary btn-lg" id="nextBtn" onclick="goNext()">
+      Next Question →
+    </button>
+  </section>
+ 
+</main>
+ 
+<script src="result.js"></script>
+</body>
+</html>ng
